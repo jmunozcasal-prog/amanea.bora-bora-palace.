@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amanéa Bora Bora Palace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#ffffff;
+color:#0f172a;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+background:rgba(255,255,255,0.92);
+backdrop-filter:blur(10px);
+z-index:1000;
+border-bottom:1px solid rgba(0,0,0,0.06);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+height:55px;
+}
+
+.logo h1{
+font-family:'Playfair Display';
+color:#c6a25d;
+font-size:30px;
+}
+
+nav a{
+text-decoration:none;
+color:#0f172a;
+margin-left:22px;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#c6a25d;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2070&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+color:white;
+}
+
+.hero-content{
+max-width:850px;
+}
+
+.hero h2{
+font-family:'Playfair Display';
+font-size:78px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.btn{
+background:#c6a25d;
+color:white;
+padding:16px 34px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+text-decoration:none;
+transition:0.3s;
+display:inline-block;
+}
+
+.btn:hover{
+background:#0f172a;
+transform:translateY(-3px);
+}
+
+section{
+padding:110px 8%;
+}
+
+.section-title{
+text-align:center;
+font-family:'Playfair Display';
+font-size:52px;
+margin-bottom:20px;
+color:#0f172a;
+}
+
+.section-subtitle{
+max-width:900px;
+margin:auto;
+text-align:center;
+line-height:1.9;
+color:#555;
+margin-bottom:55px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:32px;
+}
+
+.card{
+background:white;
+border-radius:24px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+transition:0.35s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.card-content{
+padding:28px;
+}
+
+.card h3{
+font-family:'Playfair Display';
+font-size:30px;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.8;
+color:#555;
+}
+
+.price{
+margin-top:18px;
+color:#c6a25d;
+font-weight:700;
+font-size:18px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:22px;
+}
+
+.service{
+background:#0f172a;
+color:white;
+padding:35px;
+border-radius:20px;
+text-align:center;
+transition:0.3s;
+}
+
+.service:hover{
+background:#c6a25d;
+transform:scale(1.03);
+}
+
+.service h4{
+font-size:24px;
+margin-bottom:10px;
+font-family:'Playfair Display';
+}
+
+.activities{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:30px;
+}
+
+.activity{
+background:white;
+border-radius:22px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+}
+
+.activity img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.activity-content{
+padding:28px;
+}
+
+.activity h3{
+font-family:'Playfair Display';
+font-size:32px;
+margin-bottom:14px;
+}
+
+.activity p{
+line-height:1.8;
+color:#555;
+margin-bottom:18px;
+}
+
+.fake-link{
+color:#c6a25d;
+font-weight:600;
+text-decoration:none;
+}
+
+.fake-link:hover{
+text-decoration:underline;
+}
+
+.forms{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+gap:32px;
+}
+
+.form-box{
+background:#0f172a;
+padding:38px;
+border-radius:22px;
+color:white;
+}
+
+.form-box h3{
+font-family:'Playfair Display';
+font-size:34px;
+margin-bottom:24px;
+color:#c6a25d;
+}
+
+input, select, textarea{
+width:100%;
+padding:15px;
+margin-bottom:16px;
+border:none;
+border-radius:12px;
+font-family:'Inter';
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.map{
+background:#f8fafc;
+padding:40px;
+border-radius:24px;
+text-align:center;
+}
+
+.map img{
+width:100%;
+max-width:1000px;
+border-radius:20px;
+box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+
+footer{
+background:#0f172a;
+color:white;
+padding:50px 20px;
+text-align:center;
+}
+
+footer h3{
+font-family:'Playfair Display';
+font-size:36px;
+margin-bottom:14px;
+color:#c6a25d;
+}
+
+@media(max-width:900px){
+
+header{
+padding:18px 20px;
+flex-direction:column;
+}
+
+nav{
+margin-top:12px;
+text-align:center;
+}
+
+.hero h2{
+font-size:46px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+section{
+padding:90px 6%;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<img src="logo.png" alt="Logo">
+<h1>Amanéa</h1>
+</div>
+
+<nav>
+<a href="#rooms">Rooms</a>
+<a href="#dining">Dining</a>
+<a href="#activities">Activities</a>
+<a href="#services">Services</a>
+<a href="#map">Map</a>
+<a href="#booking">Booking</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<h2>Amanéa Bora Bora Palace</h2>
+<p>Experience a new level of luxury on a private island in Bora Bora with premium villas, crystal-clear waters and unforgettable activities.</p>
+<a href="#booking" class="btn">Book Your Stay</a>
+</div>
+</section>
+
+<section id="rooms">
+<h2 class="section-title">Rooms & Villas</h2>
+<p class="section-subtitle">
+Elegant accommodation designed for comfort, privacy and luxury.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<img src="villa.jpg">
+<div class="card-content">
+<h3>Overwater Villas</h3>
+<p>Exclusive villas built above the ocean with private access to the sea and luxury services.</p>
+<div class="price">828,691 XPF / night</div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2070&auto=format&fit=crop">
+<div class="card-content">
+<h3>Main Building Rooms</h3>
+<p>Modern standard rooms and luxury suites located in the main building with premium comfort and sea views.</p>
+<div class="price">354,897 XPF – 525,296 XPF</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="dining">
+<h2 class="section-title">Dining Experience</h2>
+<p class="section-subtitle">
+Luxury restaurants and premium gastronomy experiences across the island.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1974&auto=format&fit=crop">
+<div class="card-content">
+<h3>Luxury Buffet</h3>
+<p>Elegant buffet included in the hotel price with breakfast, lunch and dinner.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop">
+<div class="card-content">
+<h3>Luxury Café</h3>
+<p>Premium desserts, coffee and relaxing atmosphere included for guests.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop">
+<div class="card-content">
+<h3>Shopping Center Restaurants</h3>
+<p>Luxury international restaurants located inside the shopping center.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="activities">
+<h2 class="section-title">Exclusive Activities</h2>
+
+<div class="activities">
+
+<div class="activity">
+<img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=2070&auto=format&fit=crop">
+<div class="activity-content">
+<h3>Snorkeling</h3>
+<p>Discover tropical fish, coral reefs and crystal-clear water with private guided experiences.</p>
+<a class="fake-link" href="#">Click here for more information about this activity reservation</a>
+</div>
+</div>
+
+<div class="activity">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop">
+<div class="activity-content">
+<h3>Private Yacht</h3>
+<p>Luxury yacht experiences around Bora Bora with sunset views and premium service.</p>
+<a class="fake-link" href="#">Click here for more information about this activity reservation</a>
+</div>
+</div>
+
+<div class="activity">
+<img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=1974&auto=format&fit=crop">
+<div class="activity-content">
+<h3>Surf Experience</h3>
+<p>Private surf lessons with professional instructors in paradise.</p>
+<a class="fake-link" href="#">Click here for more information about this activity reservation</a>
+</div>
+</div>
+
+<div class="activity">
+<img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=1974&auto=format&fit=crop">
+<div class="activity-content">
+<h3>Island Cave Tour</h3>
+<p>Explore hidden caves and tropical landscapes with private guides.</p>
+<a class="fake-link" href="#">Click here for more information about this activity reservation</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="services">
+<h2 class="section-title">Luxury Services</h2>
+
+<div class="services">
+
+<div class="service"><h4>Spa</h4><p>Luxury massages and wellness experiences.</p></div>
+<div class="service"><h4>Private Beach</h4><p>Exclusive beach only for guests.</p></div>
+<div class="service"><h4>Beach Club</h4><p>Music, cocktails and luxury atmosphere.</p></div>
+<div class="service"><h4>Island Transport</h4><p>Private boats and island taxi service.</p></div>
+<div class="service"><h4>Gym & Sports</h4><p>Premium fitness and sports center.</p></div>
+<div class="service"><h4>Kids Club</h4><p>Safe activities and games for children.</p></div>
+<div class="service"><h4>Laundry Service</h4><p>Professional room collection and cleaning.</p></div>
+<div class="service"><h4>Free WiFi</h4><p>High-speed internet across the island.</p></div>
+
+</div>
+</section>
+
+<section id="map">
+<h2 class="section-title">Private Island Map</h2>
+
+<div class="map">
+<img src="island-map.jpg">
+</div>
+</section>
+
+<section id="booking">
+<h2 class="section-title">Reservations & Services</h2>
+
+<div class="forms">
+
+<div class="form-box">
+<h3>Hotel Reservation</h3>
+<form>
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email Address">
+<input type="date">
+<input type="date">
+<select>
+<option>Select Room</option>
+<option>Overwater Villa</option>
+<option>Luxury Room</option>
+<option>Premium Suite</option>
+</select>
+<textarea placeholder="Special Requests"></textarea>
+<button class="btn">Reserve Now</button>
+</form>
+</div>
+
+<div class="form-box">
+<h3>Restaurant Reservation</h3>
+<form>
+<input type="text" placeholder="Guest Name">
+<input type="date">
+<input type="time">
+<select>
+<option>Select Restaurant</option>
+<option>Luxury Buffet</option>
+<option>Luxury Café</option>
+<option>Shopping Center Restaurant</option>
+</select>
+<button class="btn">Reserve Table</button>
+</form>
+</div>
+
+<div class="form-box">
+<h3>Room Service</h3>
+<form>
+<select>
+<option>Select Service</option>
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Dinner</option>
+<option>Desserts</option>
+<option>Drinks</option>
+</select>
+<textarea placeholder="Order Details"></textarea>
+<button class="btn">Request Service</button>
+</form>
+</div>
+
+<div class="form-box">
+<h3>Island Transport</h3>
+<form>
+<input type="text" placeholder="Pick-up Location">
+<input type="text" placeholder="Destination">
+<input type="number" placeholder="Guests Number">
+<button class="btn">Call Transport</button>
+</form>
+</div>
+
+</div>
+</section>
+
+<footer>
+<h3>Amanéa Bora Bora Palace</h3>
+<p>Luxury 5-Star Private Island Resort</p>
+<p>Bora Bora • French Polynesia</p>
+</footer>
+
+</body>
+</html>
